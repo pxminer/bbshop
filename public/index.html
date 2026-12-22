@@ -3,7 +3,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@600;900&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#161719;--card:#212327;--gold:#c9a25b;--amber:#f2b134;--ink:#f1ece1;--mute:#a9a49a;color-scheme:dark}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top))}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 'Golos Text',sans-serif;overflow-x:hidden}
 h1,h2,h3{font-family:'Alumni Sans',Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.85}
 h2{font-size:clamp(4rem,17vw,11rem);margin-bottom:24px;transform:translateX(calc(var(--p,0)*7vw))}h3{font-size:2.3rem}
@@ -30,7 +30,7 @@ h1 span+span{font-size:.55em;color:var(--amber);transform:translateX(calc(var(--
 video{max-width:360px;margin:auto;aspect-ratio:9/16;object-fit:cover}
 .js .r{opacity:0;transform:translateY(60px) scale(.94);transition:.7s}.js .r.in{opacity:1;transform:none}
 .barber{background:var(--card);padding:12px;transform:perspective(800px) rotateX(var(--x,0deg)) rotateY(var(--y,0deg))!important}
-.barber img{aspect-ratio:4/5;object-fit:cover;object-position:top}.barber h3{margin:14px 0 8px}.barber .b{width:100%;margin-top:8px}
+.barber img{height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top}.barber h3{margin:14px 0 8px}.barber .b{width:100%;margin-top:8px}
 .cat{margin:36px 0 8px;color:var(--amber)}
 .price{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid #ffffff22}
 .price strong{color:var(--amber);white-space:nowrap}.price small{color:var(--mute);align-self:center}
@@ -41,14 +41,15 @@ dialog{width:100%;height:100%;max-width:100%;max-height:100%;border:0;background
 dialog img{height:calc(100% - 64px);object-fit:contain}dialog div{display:flex;justify-content:center;gap:12px;padding-top:12px}
 form{display:grid;gap:12px;max-width:560px}label{display:grid;gap:4px}fieldset{border:0;padding:0;display:grid;gap:6px}
 #checks label{display:flex;gap:10px;align-items:center;min-height:40px}#checks input{min-height:0;width:20px;height:20px;accent-color:var(--amber)}
-#total{font-size:1.5rem;color:var(--amber)}.hp{position:absolute;left:-9999px}
+#total{display:block;padding:10px 14px;border:1px solid #f2b13455;font-size:1.35rem;line-height:1.6;color:var(--amber)}#total b{white-space:nowrap}.hp{position:absolute;left:-9999px}
 iframe{width:100%;height:340px;border:0;margin-top:12px}
 #work::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 25%,#000c);opacity:0;transition:opacity .9s;pointer-events:none}#work.lit::before{opacity:1}#work>*{position:relative}
 #work .two{max-width:744px;margin:auto}
-.clip{display:flex;flex-direction:column;gap:12px;width:100%;max-width:clamp(260px,calc((100svh - 240px)*.5625),360px);margin:0 auto;padding:9px 9px 12px;background:var(--card);border:1px solid #ffffff14}
-.clip.on{border-color:var(--gold)}.cap{display:flex;justify-content:space-between;align-items:end;gap:10px}.clip h3{font-size:2rem}.clip strong{color:var(--amber);white-space:nowrap}
+.clip{display:flex;flex-direction:column;gap:10px;width:100%;max-width:clamp(260px,calc((100svh - 240px)*.5625),360px);margin:0 auto;padding:4px 4px 8px;background:var(--card);border:1px solid #ffffff14}
+.clip.on{border-color:#c9a25b99}.cap{padding:0 8px}
+#copy,#copy+a{padding:8px 6px;line-height:1.35;font-size:clamp(.8rem,3.8vw,.92rem)}.soon{padding:18px 16px;margin:4px 0 16px;border:1px solid #ffffff22}#prices{padding-bottom:88px}.cap{display:flex;justify-content:space-between;align-items:end;gap:10px}.clip h3{font-size:2rem}.clip strong{color:var(--amber);white-space:nowrap}
 .frame{position:relative;overflow:hidden}.frame video{max-width:none;cursor:pointer}
-.frame::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 48px 8px #0009;transition:box-shadow 1.2s}
+.frame::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 32px 4px #0008;transition:box-shadow 1.2s}
 .clip:not(.on) .frame:not(:has([controls]))::before{content:'▶';position:absolute;z-index:1;top:10px;right:10px;padding:4px 12px;background:#161719cc;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.js .clip{opacity:0;transform:translateY(48px) scale(.92);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1),border-color .4s}.js .clip+.clip{transition-delay:.12s}.js .clip.in{opacity:1;transform:none}
 .js .frame video{transform:scale(1.1);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}.js .clip.in video{transform:none}.js .clip:not(.in) .frame::after{box-shadow:inset 0 0 120px 70px #000d}}
@@ -60,7 +61,7 @@ iframe{width:100%;height:340px;border:0;margin-top:12px}
 <section id="home" data-s><img class="bg" src="img/14315.jpg" alt="">
 <p class="badge" data-ru="📍 Овидиополь, 09:00–19:00">📍 Овідіополь, 09:00–19:00</p>
 <h1><span>Lucky</span><span>Barbershop</span></h1>
-<div class="row"><button id="copy" data-ru="Копировать: ул. Портовая 22а">Копіювати: вул. Портова 22а</button><a class="b" href="#contacts" data-ru="Адрес и карта">Адреса та карта</a>
+<div class="row"><button id="copy" data-ru="Копировать<br>Портовая 22а">Копіювати<br>Портова 22а</button><a class="b" href="#contacts" data-ru="Адрес<br>и карта">Адреса<br>та карта</a>
 <a class="b g wide" href="#book" data-ru="Записаться">Записатися</a>
 <a class="b" href="tel:+380971785418"><span data-ru="Марьяна<br>097 178 54 18">Мар’яна<br>097 178 54 18</span></a><a class="b" href="tel:+380661965824"><span>Катерина<br>066 196 58 24</span></a></div></section>
 <section id="work"><h2 data-s data-ru="В кресле">У кріслі</h2><div class="two">
@@ -97,20 +98,22 @@ const t=(u,r)=>L?r:u;
 document.documentElement.classList.add('js');
 const seen=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.08});
 $$('[data-ru]').forEach(e=>e.dataset.uk=e.innerHTML);
-function total(){$('#total').textContent=t('Орієнтовно: ','Ориентировочно: ')+ALL.filter(s=>picked.has(s[0])).reduce((a,s)=>a+s[3],0)+' грн'}
+function total(){$('#total').innerHTML=t('Орієнтовно: ','Ориентировочно: ')+'<b>'+ALL.filter(s=>picked.has(s[0])).reduce((a,s)=>a+s[3],0)+'&nbsp;грн</b>'}
 function render(){
- document.documentElement.lang=t('uk','ru');$('#lang').textContent=t('RU','UA');
+ document.documentElement.lang=t('uk','ru');document.title=t('LUCKY BARBERSHOP, Овідіополь','LUCKY BARBERSHOP, Овидиополь');
+ $$('#box button').forEach((b,i)=>b.ariaLabel=[t('Попереднє','Предыдущее'),t('Закрити','Закрыть'),t('Наступне','Следующее')][i]);$('#status').textContent='';$('#lang').textContent=t('RU','UA');
  $$('[data-ru]').forEach(e=>e.innerHTML=L?e.dataset.ru:e.dataset.uk);
  const E=Object.entries(MASTERS);
  master.innerHTML=E.map(([k,m])=>`<option value="${k}">${m[L]}</option>`).join('');master.value=who;
  $('#team').innerHTML=E.map(([k,m])=>`<article class="barber r"><img src="img/${m[4]}.jpg" alt="${m[L]}" loading="lazy"><h3>${m[L]}</h3><a href="tel:${m[2]}">${m[3]}</a><a class="b g" href="#book" data-m="${k}">${t('Записатися до '+m[5],'Записаться к '+m[6])}</a></article>`).join('');
  $('#list').innerHTML=(PROMOS.length?`<h3 class="cat">${t('Акції','Акции')}</h3>`+PROMOS.map(p=>`<p>${p[L]}</p>`).join(''):'')
  +`<div class="row">${E.map(([k,m])=>`<button data-m="${k}" class="${k==who?'on':''}" aria-pressed="${k==who}">${m[L]}</button>`).join('')}</div>`
- +CATS.map(c=>`<h3 class="cat">${c[L]}</h3>`+(c[2].length?c[2].map(s=>`<div class="price r"><span>${s[L+1]}</span><strong>${s[3]} грн</strong><small>${t('Майстриня: ','Мастер: ')+MASTERS[who][L]}</small><a class="b" href="#book" data-v="${s[0]}">${t('Записатися','Записаться')}</a></div>`).join(''):`<p>${t('Вартість уточнюйте телефоном.','Стоимость уточняйте по телефону.')}</p>`)).join('');
+ +CATS.map(c=>`<h3 class="cat">${c[L]}</h3>`+(c[2].length?c[2].map(s=>`<div class="price r"><span>${s[L+1]}</span><strong>${s[3]} грн</strong><small>${t('Майстриня: ','Мастер: ')+MASTERS[who][L]}</small><a class="b" href="#book" data-v="${s[0]}">${t('Записатися','Записаться')}</a></div>`).join(''):`<p class="soon">${t('Вартість уточнюйте телефоном.','Стоимость уточняйте по телефону.')}</p>`)).join('');
  $('#checks').innerHTML=`<legend>${t('Послуги','Услуги')}</legend>`+ALL.map(s=>`<label><input type="checkbox" value="${s[0]}" ${picked.has(s[0])?'checked':''}>${s[L+1]}, ${s[3]} грн</label>`).join('');
  $$('.r').forEach(e=>seen.observe(e));$$('[data-price]').forEach(e=>e.textContent=ALL.find(x=>x[0]==e.dataset.price)[3]+' грн');$$('#work video').forEach(v=>v.setAttribute('aria-label',v.closest('.clip').querySelector('h3').textContent));total();
 }
 $('#lang').onclick=()=>{L=1-L;try{localStorage.setItem('lang',t('uk','ru'))}catch{}render()};
+addEventListener('storage',e=>{if(e.key=='lang'&&e.newValue){L=e.newValue=='ru'?1:0;render()}});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-m],[data-v]');if(!a)return;
  if(a.dataset.v){picked.add(a.dataset.v);$(`#checks [value="${a.dataset.v}"]`).checked=true;total()}
  if(a.dataset.m){who=a.dataset.m;setTimeout(render)}});
@@ -127,7 +130,7 @@ form.onsubmit=async e=>{e.preventDefault();const s=$('#status'),btn=form.querySe
   form.reset();picked.clear();render()}
  catch{s.textContent=t('Не вдалося надіслати. Зателефонуйте: ','Не удалось отправить. Позвоните: ')+MASTERS[who][3]}
  btn.disabled=false};
-$('#copy').onclick=async e=>{const b=e.currentTarget,a=t('м. Овідіополь, вул. Портова 22а','г. Овидиополь, ул. Портовая 22а');try{await navigator.clipboard.writeText(a);b.textContent=t('Скопійовано ✓','Скопировано ✓')}catch{b.textContent=a}};
+$('#copy').onclick=async e=>{const b=e.currentTarget,a=t('м. Овідіополь, вул. Портова 22а','г. Овидиополь, ул. Портовая 22а');try{await navigator.clipboard.writeText(a);b.innerHTML=t('Скопійовано ✓<br>Портова 22а','Скопировано ✓<br>Портовая 22а')}catch{b.textContent=a}};
 $('#mapbtn').onclick=e=>{$('#map').innerHTML=`<iframe title="Map" src="https://maps.google.com/maps?q=${encodeURIComponent('Овідіополь, вул. Портова 22а')}&z=17&output=embed"></iframe>`;e.target.hidden=true};
 const pics=[14315,14316,14312,14309,14310,14311,14307,14308],box=$('#box'),big=box.querySelector('img');let n=0,x0;
 const show=i=>{n=(i+pics.length)%pics.length;big.src=`img/${pics[n]}.jpg`};
