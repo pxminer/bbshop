@@ -30,7 +30,7 @@ h1 span+span{font-size:.55em;color:var(--amber);transform:translateX(calc(var(--
 video{max-width:360px;margin:auto;aspect-ratio:9/16;object-fit:cover}
 .js .r{opacity:0;transform:translateY(60px) scale(.94);transition:.7s}.js .r.in{opacity:1;transform:none}
 .barber{background:var(--card);padding:12px;transform:perspective(800px) rotateX(var(--x,0deg)) rotateY(var(--y,0deg))!important}
-.barber img{height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top}.barber h3{margin:14px 0 8px}.barber .b{width:100%;margin-top:8px}
+.barber img{height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top}.ph{overflow:hidden}.ph-m img{transform:scale(1.4);transform-origin:48% 75%}.barber h3{margin:14px 0 8px}.barber .b{width:100%;margin-top:8px}
 .cat{margin:36px 0 8px;color:var(--amber)}
 .price{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid #ffffff22}
 .price strong{color:var(--amber);white-space:nowrap}.price small{color:var(--mute);align-self:center}
@@ -39,7 +39,7 @@ video{max-width:360px;margin:auto;aspect-ratio:9/16;object-fit:cover}
 #gal img{height:100%;object-fit:cover;object-position:top;transform:scale(1.14) translateY(calc(var(--p,0)*5%))}
 dialog{width:100%;height:100%;max-width:100%;max-height:100%;border:0;background:#000e;color:var(--ink);touch-action:pan-y}
 dialog img{height:calc(100% - 64px);object-fit:contain}dialog div{display:flex;justify-content:center;gap:12px;padding-top:12px}
-form{display:grid;gap:12px;max-width:560px}label{display:grid;gap:4px}fieldset{border:0;padding:0;display:grid;gap:6px}
+form{display:grid;gap:12px;max-width:560px}.hint{color:var(--mute)}label{display:grid;gap:4px}fieldset{border:0;padding:0;display:grid;gap:6px}
 #checks label{display:flex;gap:10px;align-items:center;min-height:40px}#checks input{min-height:0;width:20px;height:20px;accent-color:var(--amber)}
 #total{display:block;padding:10px 14px;border:1px solid #f2b13455;font-size:1.35rem;line-height:1.6;color:var(--amber)}#total b{white-space:nowrap}.hp{position:absolute;left:-9999px}
 iframe{width:100%;height:340px;border:0;margin-top:12px}
@@ -47,7 +47,7 @@ iframe{width:100%;height:340px;border:0;margin-top:12px}
 #work .two{max-width:744px;margin:auto}
 .clip{display:flex;flex-direction:column;gap:10px;width:100%;max-width:clamp(260px,calc((100svh - 240px)*.5625),360px);margin:0 auto;padding:4px 4px 8px;background:var(--card);border:1px solid #ffffff14}
 .clip.on{border-color:#c9a25b99}.cap{padding:0 8px}
-#copy,#copy+a{padding:8px 6px;line-height:1.35;font-size:clamp(.8rem,3.8vw,.92rem)}.soon{padding:18px 16px;margin:4px 0 16px;border:1px solid #ffffff22}#prices{padding-bottom:88px}.cap{display:flex;justify-content:space-between;align-items:end;gap:10px}.clip h3{font-size:2rem}.clip strong{color:var(--amber);white-space:nowrap}
+#copy,#copy+a{padding:8px 6px;line-height:1.35;font-size:clamp(.8rem,3.8vw,.92rem)}.soon{padding:18px 16px;margin:4px 0 16px;background:var(--card);border:1px solid #c9a25b66}#prices{padding-bottom:88px}.cap{display:flex;justify-content:space-between;align-items:end;gap:10px}.clip h3{font-size:2rem}.clip strong{color:var(--amber);white-space:nowrap}
 .frame{position:relative;overflow:hidden}.frame video{max-width:none;cursor:pointer}
 .frame::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 32px 4px #0008;transition:box-shadow 1.2s}
 .clip:not(.on) .frame:not(:has([controls]))::before{content:'▶';position:absolute;z-index:1;top:10px;right:10px;padding:4px 12px;background:#161719cc;pointer-events:none}
@@ -74,12 +74,13 @@ iframe{width:100%;height:340px;border:0;margin-top:12px}
 <section id="barbers"><h2 data-s data-ru="Мастера">Майстрині</h2><div class="two" id="team"></div></section>
 <section id="prices"><h2 data-s data-ru="Цены">Ціни</h2><div id="list"></div></section>
 <section id="gallery"><h2 data-s data-ru="Работы">Роботи</h2><div id="gal"></div></section>
-<section id="book"><h2 data-s data-ru="Запись">Запис</h2><form id="form">
-<label><span data-ru="Ваше имя">Ваше ім’я</span><input name="name" required maxlength="60" autocomplete="name"></label>
-<label>Телефон<input name="phone" type="tel" required autocomplete="tel" pattern="[+0-9 \(\)\-]{10,}"></label>
-<label><span data-ru="Мастер">Майстриня</span><select name="master" id="master"></select></label>
-<label>Дата<input name="date" type="date" required></label>
-<label><span data-ru="Время">Час</span><select name="time" required></select></label>
+<section id="book"><h2 data-s data-ru="Запись">Запис</h2><form id="form" autocomplete="off">
+<label><span data-ru="Ваше имя">Ваше ім’я</span><input name="name" required maxlength="60" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true"></label>
+<label>Телефон<input name="phone" type="tel" required autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" pattern="[+0-9 \(\)\-]{10,}"></label>
+<label><span data-ru="Мастер">Майстриня</span><select name="master" id="master" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true"></select></label>
+<label>Дата<input name="date" type="date" required autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true"></label>
+<label><span data-ru="Время">Час</span><select name="time" required autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true"></select></label>
+<small class="hint" data-ru="Клавиатура или браузер телефона могут всё равно предлагать сохранённые данные. Проверьте имя и номер перед отправкой.">Клавіатура або браузер телефону можуть усе одно пропонувати збережені дані. Перевірте ім’я та номер перед надсиланням.</small>
 <fieldset id="checks"></fieldset><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <output id="total"></output><button class="g" data-ru="Отправить заявку">Надіслати заявку</button><p id="status" role="status"></p></form></section>
 <section id="contacts"><h2 data-s data-ru="Контакты">Контакти</h2>
@@ -105,10 +106,10 @@ function render(){
  $$('[data-ru]').forEach(e=>e.innerHTML=L?e.dataset.ru:e.dataset.uk);
  const E=Object.entries(MASTERS);
  master.innerHTML=E.map(([k,m])=>`<option value="${k}">${m[L]}</option>`).join('');master.value=who;
- $('#team').innerHTML=E.map(([k,m])=>`<article class="barber r"><img src="img/${m[4]}.jpg" alt="${m[L]}" loading="lazy"><h3>${m[L]}</h3><a href="tel:${m[2]}">${m[3]}</a><a class="b g" href="#book" data-m="${k}">${t('Записатися до '+m[5],'Записаться к '+m[6])}</a></article>`).join('');
+ $('#team').innerHTML=E.map(([k,m])=>`<article class="barber r"><div class="ph ph-${k}"><img src="img/${m[4]}.jpg" alt="${m[L]}" loading="lazy"></div><h3>${m[L]}</h3><a href="tel:${m[2]}">${m[3]}</a><a class="b g" href="#book" data-m="${k}">${t('Записатися до '+m[5],'Записаться к '+m[6])}</a></article>`).join('');
  $('#list').innerHTML=(PROMOS.length?`<h3 class="cat">${t('Акції','Акции')}</h3>`+PROMOS.map(p=>`<p>${p[L]}</p>`).join(''):'')
  +`<div class="row">${E.map(([k,m])=>`<button data-m="${k}" class="${k==who?'on':''}" aria-pressed="${k==who}">${m[L]}</button>`).join('')}</div>`
- +CATS.map(c=>`<h3 class="cat">${c[L]}</h3>`+(c[2].length?c[2].map(s=>`<div class="price r"><span>${s[L+1]}</span><strong>${s[3]} грн</strong><small>${t('Майстриня: ','Мастер: ')+MASTERS[who][L]}</small><a class="b" href="#book" data-v="${s[0]}">${t('Записатися','Записаться')}</a></div>`).join(''):`<p class="soon">${t('Вартість уточнюйте телефоном.','Стоимость уточняйте по телефону.')}</p>`)).join('');
+ +CATS.map(c=>`<h3 class="cat">${c[L]}</h3>`+(c[2].length?c[2].map(s=>`<div class="price"><span>${s[L+1]}</span><strong>${s[3]} грн</strong><small>${t('Майстриня: ','Мастер: ')+MASTERS[who][L]}</small><a class="b" href="#book" data-v="${s[0]}">${t('Записатися','Записаться')}</a></div>`).join(''):`<div class="soon"><p>${t('Вартість залежить від довжини волосся та складності стрижки й узгоджується з майстринею. Зателефонуйте, щоб записатися.','Стоимость зависит от длины волос и сложности стрижки и согласовывается с мастером. Позвоните, чтобы записаться.')}</p><div class="row">${E.map(([k,m])=>`<a class="b" href="tel:${m[2]}">${t('Подзвонити: ','Позвонить: ')}${m[L]}</a>`).join('')}</div></div>`)).join('');
  $('#checks').innerHTML=`<legend>${t('Послуги','Услуги')}</legend>`+ALL.map(s=>`<label><input type="checkbox" value="${s[0]}" ${picked.has(s[0])?'checked':''}>${s[L+1]}, ${s[3]} грн</label>`).join('');
  $$('.r').forEach(e=>seen.observe(e));$$('[data-price]').forEach(e=>e.textContent=ALL.find(x=>x[0]==e.dataset.price)[3]+' грн');$$('#work video').forEach(v=>v.setAttribute('aria-label',v.closest('.clip').querySelector('h3').textContent));total();
 }
