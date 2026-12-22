@@ -1,4 +1,4 @@
-import {ALL,MASTERS} from '../../public/services.js';
+import {ALL,MASTERS} from '../../services.js';
 export async function onRequestPost({request,env}){
  const reply=(o,s=200)=>Response.json(o,{status:s});
  const b=await request.json().catch(()=>null);
