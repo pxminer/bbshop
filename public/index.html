@@ -124,8 +124,9 @@ form.time.innerHTML='<option value="">—</option>'+Array.from({length:20},(_,i)
 form.onsubmit=async e=>{e.preventDefault();const s=$('#status'),btn=form.querySelector('button'),d=Object.fromEntries(new FormData(form));
  if(!picked.size)return s.textContent=t('Оберіть хоча б одну послугу.','Выберите хотя бы одну услугу.');
  if(new Date(d.date+'T'+d.time)<new Date())return s.textContent=t('Цей час уже минув, оберіть інший.','Это время уже прошло, выберите другое.');
+ if(location.hostname.endsWith('.github.io'))return s.textContent=t('Онлайн-запис тут недоступний. Зателефонуйте: ','Онлайн-запись здесь недоступна. Позвоните: ')+MASTERS[who][3];
  btn.disabled=true;s.textContent=t('Надсилаємо…','Отправляем…');
- try{const r=await fetch('/api/book',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...d,services:[...picked],lang:t('uk','ru')})}),j=await r.json();if(!j.ok)throw 0;
+ try{const r=await fetch('api/book',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...d,services:[...picked],lang:t('uk','ru')})}),j=await r.json();if(!j.ok)throw 0;
   s.textContent=j.notified?t('Заявку надіслано. Чекайте на підтвердження дзвінком.','Заявка отправлена. Ждите подтверждения по телефону.'):t('Заявку збережено. Зателефонуйте майстрині, щоб підтвердити.','Заявка сохранена. Позвоните мастеру для подтверждения.');
   form.reset();picked.clear();render()}
  catch{s.textContent=t('Не вдалося надіслати. Зателефонуйте: ','Не удалось отправить. Позвоните: ')+MASTERS[who][3]}
